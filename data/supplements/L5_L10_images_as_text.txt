@@ -1,0 +1,52 @@
+SUPPLEMENT: text versions of content that is an IMAGE in the slides.
+Transcribed by hand (by Claude) from the rendered slides. Verify against the PDFs before relying on it.
+This file is OPTIONAL. Leave it out of the knowledge base for demo step 2 (to show RAG missing the table),
+then add it to show the fix.
+
+=== L5 Correlation, slide 3: Pearson correlation coefficient ===
+r = sum_{i=1..n} (X_i - mean(X)) (Y_i - mean(Y))
+    / ( sqrt(sum (X_i - mean(X))^2) * sqrt(sum (Y_i - mean(Y))^2) )
+The numerator is the covariance (sign, not scale).
+
+=== L5 Correlation, slide 7: coefficient of determination ===
+R^2 = 1 - SS_res / SS_tot
+
+=== L5 Correlation, slide 8: Kritische waarden van r (tweezijdig) ===
+(Dutch slide, source label "Cursustekst statistiek". Critical values of r, two-sided.
+ Columns are the significance level; rows are the sample size N. The slide shows N = 4 to 15.)
+
+N    .20    .10    .05    .02    .01    .001
+4    0.800  0.900  0.950  0.980  0.990  0.999
+5    0.687  0.805  0.878  0.934  0.959  0.991
+6    0.608  0.729  0.811  0.882  0.917  0.974
+7    0.551  0.669  0.755  0.833  0.875  0.951
+8    0.507  0.621  0.707  0.789  0.834  0.925
+9    0.472  0.582  0.666  0.750  0.798  0.898
+10   0.443  0.549  0.632  0.715  0.765  0.872
+11   0.419  0.521  0.602  0.685  0.735  0.847
+12   0.398  0.497  0.576  0.658  0.708  0.823
+13   0.380  0.476  0.553  0.634  0.684  0.801
+14   0.365  0.457  0.532  0.612  0.661  0.780
+15   0.351  0.441  0.514  0.592  0.641  0.760
+
+Example: N = 10, level .05 (two-sided) -> critical r = 0.632.
+
+=== L5 Correlation, slide 12: Spearman rank correlation ===
+rho = 1 - (6 * sum d_i^2) / (n * (n^2 - 1)),  where d_i = rank(x_i) - rank(y_i)
+
+=== L5 Correlation, slide 18: logarithm ===
+y = log_b(x)  implies  b^y = x
+Product of probabilities = b^P where P = sum_i log_b(p_i)
+
+=== L10 Statistical Significance, slide 10: Welch's t-statistic ===
+t = (mean1 - mean2) / sqrt( s1^2 / n1 + s2^2 / n2 ),  where s^2 is the sample variance.
+
+=== L10 slide 11: Kolmogorov-Smirnov test ===
+D_{n,n'} = sup_x | F_{1,n}(x) - F_{2,n'}(x) |
+The distributions differ if D_{n,n'} > c(alpha) * sqrt( (n + n') / (n * n') ), at significance level alpha.
+
+=== L10 slide 13: Bonferroni correction ===
+Testing n hypotheses: a result must reach level alpha / n to count as significant at level alpha.
+
+=== L10 slide 15: Cohen's d ===
+d = ( |mu - mu'| ) / sigma   (small > 0.2, medium > 0.5, large > 0.8)
