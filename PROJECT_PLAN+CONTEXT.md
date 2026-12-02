@@ -68,7 +68,10 @@ critical-values table, charts and cartoons. We keep hand-written text versions o
 ## 4. Repository layout
 
 ```
+README.md                      short entry point: where to find what
 PROJECT_PLAN+CONTEXT.md        this file (source of truth for plan and decisions)
+SETUP.md                       how to install and run the local stack (Ollama + Open WebUI)
+docker-compose.yml             runs Open WebUI (pinned version); Ollama runs natively on the host
 test_questions.md              the 12-question test set with correct answers and scoring rules
 data/raw/                      original PDFs (do not edit)
 data/extracted/                plain text made from the PDFs (generated; see scripts/extract_text.sh)
@@ -76,17 +79,8 @@ data/supplements/              hand-written text for content that is an image in
 scripts/extract_text.sh        converts data/raw/*.pdf into data/extracted/*.txt
 ```
 
-### How to get the PDFs as plain text
-Needs `pdftotext` (part of poppler). Install: `brew install poppler` (macOS) or `apt install poppler-utils` (Linux).
-
-```bash
-bash scripts/extract_text.sh
-# or for one file:
-pdftotext -layout data/raw/L5_Correlation.pdf data/extracted/L5_Correlation.txt
-```
-
-`-layout` keeps the reading order close to the slide. Without it, text on some slides can come out jumbled.
-No `pdftotext`? Open WebUI will also extract PDF text itself when you upload them. Check what it ends up with.
+### How to run the local stack
+See [SETUP.md](SETUP.md) (Ollama + Open WebUI via `docker-compose.yml`).
 
 ## 5. Decisions (settled; do not re-litigate)
 
@@ -95,6 +89,7 @@ No `pdftotext`? Open WebUI will also extract PDF text itself when you upload the
 - **One subject, small data:** the two decks above. A small clean knowledge base beats a large flaky one.
 - **MCP use case:** the coach fetches one stable online course page. Keep a saved copy as a fallback.
 - **The evidence is a scoreboard,** not impressions: the same questions across the setups, recorded in a table.
+- **How we run it:** Ollama natively on the host (for GPU access), Open WebUI via `docker-compose.yml` with a pinned version, so all laptops match.
 
 ## 6. Task plan
 
@@ -110,7 +105,7 @@ Tick boxes as you go. Add an owner after the task. Dependencies are in section 7
 
 ### B. Local stack
 - [ ] Install Ollama. Pull one chat model your laptop runs comfortably (7-8B is a good size) and one embedding model.
-- [ ] Install and run Open WebUI. Confirm it sees the Ollama models.
+- [x] Install and run Open WebUI (`docker-compose.yml`, see `SETUP.md`). Confirm it sees the Ollama models (still to do once models are pulled).
 - [ ] Pre-download everything (including Open WebUI's default embedding model) so the demo works offline.
 - [ ] Decide which laptop runs the demo. Everyone tests on that setup.
 

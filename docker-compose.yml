@@ -1,0 +1,41 @@
+# Open WebUI for the Exam Coach demo.
+#
+# Ollama is NOT in here on purpose: on macOS, Docker cannot use the Apple GPU (Metal),
+# so Ollama runs natively on the host (`ollama serve` / the Ollama app) and this
+# container talks to it via host.docker.internal.
+#
+# Start:   docker compose up -d        -> http://localhost:3000
+# Stop:    docker compose down         (keeps your data)
+# Reset:   docker compose down -v      (DELETES users, chats, knowledge, settings)
+# Logs:    docker compose logs -f open-webui
+
+services:
+  open-webui:
+    # Pinned so all 8 laptops run the same version. Change only as a team decision.
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    container_name: open-webui
+    ports:
+      - "3000:8080"
+    environment:
+      # Ollama running natively on the host
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      # Decision: no cloud models in the demo
+      ENABLE_OPENAI_API: "false"
+      # No telemetry
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+      ANONYMIZED_TELEMETRY: "false"
+      # Uncomment AFTER the first successful start (once the embedding model has been
+      # downloaded into the volume) to make sure nothing is fetched from the internet
+      # during the demo.
+      # OFFLINE_MODE: "true"
+    extra_hosts:
+      # Needed on Linux; harmless on macOS/Windows
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Users, chats, knowledge collections, settings and the cached embedding model
+      - open-webui:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  open-webui:
