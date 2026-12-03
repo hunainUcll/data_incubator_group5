@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 .env
 .runtime/
+
+# Per-speaker presentation documents: local only, not committed
+presentation/deliverables/*_20min_Refresher.*
+presentation/deliverables/*_Speaking_Script.*
