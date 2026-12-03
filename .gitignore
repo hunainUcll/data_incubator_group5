@@ -1,2 +1,8 @@
 slides/ai_*
 .DS_Store
+.venv*/
+.uv-cache/
+__pycache__/
+*.pyc
+.env
+.runtime/
